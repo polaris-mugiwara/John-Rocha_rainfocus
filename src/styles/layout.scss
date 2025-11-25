@@ -1,0 +1,233 @@
+@import "./globals.scss";
+
+/* 
+   MAIN LAYOUT GRID
+*/
+.app-layout {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  height: 100vh;
+}
+
+.main-content {
+  padding: 32px;
+  overflow-y: auto;
+
+  @media (max-width: 768px) {
+    padding: 16px;
+  }
+}
+
+
+/* 
+   HEADER AREA
+*/
+.header-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  .event-info {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+
+    .event-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .event-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 72px; 
+    }
+
+    h2 {
+      margin: 0;
+      padding: 0;
+      font-weight: 200;
+    }
+
+    p {
+      margin: 0;
+      padding: 0;
+      color: $grey-text;
+      line-height: 1.2;
+    }
+  }
+
+  .edit-btn {
+    background: #5C00DC;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-weight: bold;
+    cursor: pointer;
+
+    @media (max-width: 600px) {
+      width: 100%;
+      order: 2;
+    }
+  }
+}
+
+@media (max-width: 411px) {
+  .header-area .event-text h2 {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .header-area .event-text p {
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+
+
+/* 
+   SECTION TITLES
+*/
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  color: $grey-text;
+  margin-bottom: 24px;
+}
+
+.divider {
+  height: 1px;
+  background: $grey-border;
+  margin: 36px 0;
+}
+
+
+/* 
+   MODULE HEADER
+*/
+.module-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+
+  .module-icon {
+    width: 29px;
+    margin-right: 30px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+
+/* 
+   UNIVERSAL GRID WRAPPER
+*/
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+
+/* 
+   STEP TITLES
+*/
+.step-title {
+  display: flex;
+  gap: 6px;
+  font-weight: 600;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  white-space: nowrap;
+}
+
+.step-title span {
+  font-weight: 400;
+}
+
+@media (max-width: 415px) {
+  .step-2-title {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step-2-title span {
+    display: block;
+  }
+}
+
+@media (max-width: 500px) {
+  .step-3-title {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .step-3-title span {
+    display: block;
+  }
+}
+
+
+/* 
+   STEP 2: WORKFLOW CARDS
+*/
+.workflow-row {
+  @extend .card-grid;
+}
+
+
+/* 
+   ADD REGISTRATION WORKFLOW CARD
+*/
+.add-card {
+  cursor: pointer;
+
+  .icon-add {
+    width: 30px;
+    margin-bottom: 8px;
+  }
+}
+.base-settings-grid {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  border: 1px solid $grey-border;
+  border-radius: 12px;
+  padding: 20px;
+
+  justify-content: flex-start;
+}
+
+.card-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 415px) {
+
+  /* 1. Step  */
+  .step-title span {
+    font-size: 13px;
+  }
+
+  /* 2. Card-grid*/
+  .card-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}

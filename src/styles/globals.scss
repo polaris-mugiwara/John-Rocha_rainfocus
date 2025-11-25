@@ -1,0 +1,46 @@
+/* 
+   GLOBAL VARIABLES
+*/
+$grey-border: #e5e5e5;
+$grey-text: #666;
+$purple: #7b3df0;
+$bg-light: #fafafa;
+
+
+/* 
+   GLOBAL RESET
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: white;
+  overflow-x: hidden;
+}
+
+
+/* 
+   TYPOGRAPHY
+*/
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+p {
+  margin: 5px 0 !important;
+  color: $grey-text;
+}
+
+
+/* 
+   RESPONSIVE TYPE
+*/
+@media (max-width: 1090px) {
+  p {
+    font-size: 12px;
+  }
+}
+

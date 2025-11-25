@@ -1,0 +1,151 @@
+@import "./globals.scss";
+
+/* UNIVERSAL CARD STYLE (shared by all card components)*/
+.card {
+  background: white;
+  border: 1px solid $grey-border;
+  border-radius: 12px;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  height: 140px;
+  gap: 8px;
+}
+.base-settings-grid .card {
+  width: 270px;
+  border: none !important;
+}
+
+
+/*    STEP CARD */
+.step-card {
+  @extend .card;
+
+  .card-icon {
+    width: 22px;
+    margin-bottom: 8px;
+  }
+
+  h4 {
+    margin-bottom: 6px;
+  }
+
+  p {
+    color: $grey-text;
+    font-size: 14px;
+    word-wrap: break-word;
+    white-space: normal;
+  }
+}
+
+
+/* ADD CARD (Step 2)*/
+.step-card.add-card.card {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+
+/* 
+   WIDE CARD (Step 1 — Base Settings grid)
+*/
+.wide-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+
+  p {
+    color: $grey-text;
+    word-wrap: break-word;
+    white-space: normal;
+  }
+}
+
+
+/* 
+   PORTAL CARD (Step 3)
+*/
+.portal-card {
+  @extend .card;
+  flex-direction: column;
+  gap: 8px;
+  
+
+  .portal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+
+  .portal-header h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .portal-icon {
+    width: 26px;
+  }
+
+  p {
+    margin: 0;
+    color: $grey-text;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+}
+
+
+/* 
+   CARD HEADER (shared by StepCard + PortalCard)
+*/
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+
+  h4 {
+    margin: 0;
+  }
+}
+
+
+/* 
+   SMALL SCREEN TUNING (360px — merged into one block)
+*/
+@media (max-width: 360px) {
+
+  .step-card .card-icon {
+    width: 18px;
+  }
+
+  .step-card h4 {
+    font-size: 14px;
+  }
+
+  .step-card p {
+    font-size: 12px;
+  }
+
+  .step-card,
+  .add-card {
+    padding: 14px;
+  }
+}
